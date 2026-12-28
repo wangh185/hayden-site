@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Pitch Room | Hayden Wang</title>
+    <meta name="claude:search" content="Project page for The Pitch Room, a web app where AI personas question a founder’s idea. Shows the first working version, the design decisions, the personas, and the next version.">
+    <meta name="description" content="An AI panel of investors, users, and experts that questions a founder’s idea before the real pitch.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hayden Wang">
+    <meta property="og:title" content="The Pitch Room | Hayden Wang">
+    <meta property="og:description" content="An AI panel of investors, users, and experts that questions a founder’s idea before the real pitch.">
+    <meta property="og:image" content="https://haotianwang.online/img/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Cpath d='M9 6v20M23 6v20M9 16h14' stroke='%23f1efe9' stroke-width='5'/%3E%3C/svg%3E">
+    <link rel="preload" as="image" href="img/pitch-panel.jpg">
+    <script>document.documentElement.classList.add('js', 'inner');</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <div class="progress"></div>
+
+    <header class="hud">
+        <a href="index.html" class="logo">Hayden <i>(Haotian)</i> Wang</a>
+        <nav aria-label="Main">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#about">About</a>
+        </nav>
+        <a href="index.html#contact" class="paper">Contact</a>
+    </header>
+
+    <div id="agents" aria-hidden="true"></div>
+
+    <main>
+        <article class="case wrap">
+            <header class="case-top">
+                <h1 data-b data-d="trace" style="--fw:15.07vw;--fx:232px;--fm:14.74vw">The Pitch Room</h1>
+                <p class="case-lead" data-b data-d="write">An AI panel that questions a founder’s idea before the real pitch.</p>
+                <dl class="spec " data-b data-d="write"><div><dt>Role</dt><dd>Concept, UX/UI, persona system, team lead</dd></div><div><dt>Team</dt><dd>3 people, Harvard</dd></div><div><dt>Status</dt><dd>Next version in progress</dd></div><div><dt>Made with</dt><dd>Claude API, React</dd></div></dl>
+            </header>
+<div class="grid"><figure class="fig c8 edge" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.7333"><img src="img/pitch-panel.jpg" alt="The persona panel with three personas chosen and an idea typed in"></div></div>
+                    <figcaption data-d="write">First working version, named Perspective Engine</figcaption></figure><figure class="fig c4 edge" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:0.8442"><img src="img/pitch-library.jpg" alt="The library of personas" loading="lazy"></div></div>
+                    <figcaption data-d="write">Persona library</figcaption></figure></div>
+            <section class="sec bigs words">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">One good answer is easy to believe.</h2><div class="big-t"><p data-b data-d="write">Ask an AI about your own idea and it tends to follow your framing. A single, well-written reply feels like proof, even when the question is still open.</p><p data-b data-d="write">I wanted the opposite: a tool that always brings more than one voice, and leaves the decision to the person who asked.</p></div></div>
+                
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">Three voices, always together.</h2><div class="big-t"><p data-b data-d="write">Each open question returns a case for, a case against, and a synthesizer that turns the disagreement into questions the founder has not answered yet.</p></div></div>
+                <div class="sec-w"><figure class="fig edge" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.7333"><img src="img/pitch-reason.jpg" alt="The reasoning mode with its three voices" loading="lazy"></div></div></figure><div class="gap"><ul class="rules"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">No winner</h3><p data-d="write">There is no vote and no ranking. Reading all three is the point.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">No first impression</h3><p data-d="write">Both sides are written at the same time, so neither one sets the tone.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">No debate over facts</h3><p data-d="write">A settled question gets one direct answer.</p></li></ul></div></div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">People, not averages.</h2><div class="big-t"><p data-b data-d="write">Any voice can be swapped for a persona with a job, a home town, and a point of view, so the answer is somebody’s opinion and not everybody’s.</p></div></div>
+                <div class="sec-w"><ol class="flow"><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Amara, founder, Lagos</span><p data-d="write">Judges products by ROI in 30 seconds.</p></li><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Priya, nurse, Birmingham</span><p data-d="write">Has 7 minutes between shifts. Everything must be useful immediately.</p></li><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Earl, retired teacher, Texas</span><p data-d="write">Low-tech. Prefers phone calls. Doesn’t trust apps.</p></li><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Devon, student, Seoul</span><p data-d="write">Uses 5 AI tools daily. Has strong taste, low patience.</p></li></ol></div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">From a thinking tool to a pitch room.</h2><div class="big-t"><p data-b data-d="write">The first version took any open question. The next one is for early-stage founders and student teams, who need hard questions before the real room.</p></div></div>
+                <div class="sec-w"><ul class="rules"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Bring the idea</h3><p data-d="write">Text, a PDF, or a pitch deck.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Choose the lens</h3><p data-d="write">Investor, target user, or industry expert.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Answer back</h3><p data-d="write">Talk to the panel, then review the feedback.</p></li></ul></div>
+            </section>
+            <section class="sec bigs words">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">What it does not replace.</h2><div class="big-t"><p data-b data-d="write">The personas are simulated viewpoints. They do not represent a group of people.</p><p data-b data-d="write">They help a team prepare for real interviews. They are not a substitute for them.</p></div></div>
+                
+            </section>
+            <nav class="next" aria-label="Next project" data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Next project</span><a data-d="trace" href="drift.html">Drift</a></nav>
+            <nav class="bye" aria-label="More" data-b><i class="rule" data-d="rule"></i><a data-d="write" href="index.html#work">All work</a><a data-d="write" href="mailto:haydenwang215@gmail.com">haydenwang215@gmail.com</a><a data-d="write" href="https://www.linkedin.com/in/hw215" target="_blank" rel="noopener">LinkedIn</a></nav>
+        </article>
+    </main>
+
+    <footer class="wrap foot"><span>© 2026 Hayden Wang</span><span>Boston / Shenzhen</span></footer>
+
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/glyphs.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

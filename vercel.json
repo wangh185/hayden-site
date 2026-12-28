@@ -1,0 +1,21 @@
+{
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    {
+      "source": "/mainwork",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/otherwork",
+      "destination": "/#work",
+      "permanent": false
+    },
+    {
+      "source": "/about",
+      "destination": "/#about",
+      "permanent": false
+    }
+  ]
+}

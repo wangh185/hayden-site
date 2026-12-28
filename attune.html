@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attune | Hayden Wang</title>
+    <meta name="claude:search" content="Project page for Attune, a kinetic wall for shared homes with 25 moving rods and one AI agent per roommate. Shows the design rule, the prototype on video, the hardware, and the app.">
+    <meta name="description" content="A kinetic wall for shared homes that shows when someone needs care, without labelling a person. Harvard MDE studio.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Hayden Wang">
+    <meta property="og:title" content="Attune | Hayden Wang">
+    <meta property="og:description" content="A kinetic wall for shared homes that shows when someone needs care, without labelling a person. Harvard MDE studio.">
+    <meta property="og:image" content="https://haotianwang.online/img/og.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="theme-color" content="#ffffff">
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23050505'/%3E%3Cpath d='M9 6v20M23 6v20M9 16h14' stroke='%23f1efe9' stroke-width='5'/%3E%3C/svg%3E">
+    <link rel="preload" as="image" href="img/attune-room.jpg">
+    <script>document.documentElement.classList.add('js', 'inner');</script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    
+    <div class="progress"></div>
+
+    <header class="hud">
+        <a href="index.html" class="logo">Hayden <i>(Haotian)</i> Wang</a>
+        <nav aria-label="Main">
+            <a href="index.html#work">Work</a>
+            <a href="index.html#experience">Experience</a>
+            <a href="index.html#about">About</a>
+        </nav>
+        <a href="index.html#contact" class="paper">Contact</a>
+    </header>
+
+    <div id="agents" aria-hidden="true"></div>
+
+    <main>
+        <article class="case wrap">
+            <header class="case-top">
+                <h1 data-b data-d="trace" style="--fw:15.20vw;--fx:232px;--fm:23.00vw">Attune</h1>
+                <p class="case-lead" data-b data-d="write">A wall that shows when a shared home needs care, and never says who.</p>
+                <dl class="spec " data-b data-d="write"><div><dt>Role</dt><dd>Concept lead, interaction, hardware architecture, final pitch</dd></div><div><dt>Team</dt><dd>3 people, Harvard MDE studio</dd></div><div><dt>Time</dt><dd>12 weeks</dd></div><div><dt>Made with</dt><dd>ESP32, 25 servos, 3D printing, Rhino, Claude API</dd></div></dl>
+            </header>
+<div class="grid"><figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.5"><img src="img/attune-room.jpg" alt="The Attune wall in a shared living room"></div></div></figure><figure class="fig c4" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:0.7306"><img src="img/attune-touch.jpg" alt="A hand pressing one rod of the wall" style="object-position:56% 50%" loading="lazy"></div></div></figure></div>
+            <section class="sec bigs words">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">The hardest things at home go unsaid.</h2><div class="big-t"><p data-b data-d="write">About one in three adults in the United States lives in a shared household. In those homes distress often goes unspoken, and care goes missing because nobody notices in time.</p><p data-b data-d="write">The studio brief was AI in the built environment. Instead of another alert on a phone, we wanted the home itself to make a small, physical gesture and leave the rest to people.</p></div></div>
+                
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">One rule. The wall never names a person.</h2><div class="big-t"><p data-b data-d="write">This decision shaped everything else: what we sense, what we show, and what we leave out.</p></div></div>
+                <div class="sec-w">
+                    <ul class="rules">
+                        <li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">It reads behavior, not emotion</h3><p data-d="write">The agents look for a shift in routine. They do not guess how anyone feels.</p></li>
+                        <li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">It shows its own state</h3><p data-d="write">A pattern says that the home feels off. It never says who, and it never says why.</p></li>
+                        <li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">It leaves the next move to people</h3><p data-d="write">Someone touches the wall to acknowledge it. What they do after that is up to them.</p></li>
+                    </ul>
+                </div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">One night, one nudge.</h2><div class="big-t"><p data-b data-d="write">Two agents, one for each roommate, and six signals: CO₂, temperature, humidity, light, motion, and noise.</p></div></div>
+                <div class="grid"><figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.3333"><video src="video/attune-wall.mp4" poster="img/attune-wall.jpg" aria-label="The working prototype moves on its own, a hand rests on it, and it settles" muted loop playsinline preload="none"></video><button class="pause" type="button">Pause</button></div></div>
+                    <figcaption data-d="write">The working prototype, from our scenario film</figcaption></figure><div class="c4 night4"><ol class="flow"><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Sense</span><p data-d="write">Jim has not left his room in 14 hours. The lights are off and CO₂ is rising.</p></li><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Negotiate</span><p data-d="write">Jim’s agent flags the shift. Jason’s agent checks his schedule. Together they decide the wall should wait until Jason is home.</p></li><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Move</span><p data-d="write">Jason comes in late and sees the wall moving. He rests a hand on it, and it settles.</p></li><li data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Remember</span><p data-d="write">The app logs why the nudge was sent. It also logs the ones that were held back.</p></li></ol></div></div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">A wall you can answer.</h2><div class="big-t"><p data-b data-d="write">Every rod is also a button, and each one stands for a feeling. Roommates press the one that fits their day, and a low mark is never treated as an alarm. The wall answers in six patterns that describe the home, never a person. Pick one, or press the fabric.</p></div></div>
+                <div class="sec-w"><div class="viz wall" data-b><div class="room" data-d="paint"><canvas width="440" height="440" role="img" aria-label="A square of white fabric with 25 rods pushing from behind. Press it to answer"></canvas></div>
+ <div class="ctl" data-d="write"><p class="lab">The wall says</p><div class="pt"><button type="button" aria-pressed="false" data-p="login">Login</button><button type="button" aria-pressed="false" data-p="thinking">Thinking</button><button type="button" aria-pressed="false" data-p="inspired">Inspired</button><button type="button" aria-pressed="false" data-p="lonely">Lonely</button><button type="button" aria-pressed="false" data-p="disconnected">Disconnected</button><button type="button" aria-pressed="false" data-p="stuck">Stuck</button></div><p class="lab">You answer</p><p class="said" aria-live="polite" data-w="enraged,stressed,alert,excited,ecstatic,frustrated,worried,focused,cheerful,joyful,discontent,bored,neutral,content,happy,miserable,drained,tired,relaxed,peaceful,depressed,defeated,sleepy,cozy,blissful">Press the fabric</p></div></div><p class="src" data-b data-d="write">A simulation of the wall, built for this page. The six patterns and the 25 words are from the project.</p><div class="grid pats row6"><figure class="fig c2" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1"><img src="img/pattern-lonely.jpg" alt="The wall showing the lonely pattern" loading="lazy"></div></div>
+                    <figcaption data-d="write">Lonely</figcaption></figure><figure class="fig c2" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1"><img src="img/pattern-stuck.jpg" alt="The wall showing the stuck pattern" loading="lazy"></div></div>
+                    <figcaption data-d="write">Stuck</figcaption></figure><figure class="fig c2" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1"><img src="img/pattern-inspired.jpg" alt="The wall showing the inspired pattern" loading="lazy"></div></div>
+                    <figcaption data-d="write">Inspired</figcaption></figure><figure class="fig c2" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1"><img src="img/pattern-disconnected.jpg" alt="The wall showing the disconnected pattern" loading="lazy"></div></div>
+                    <figcaption data-d="write">Disconnected</figcaption></figure><figure class="fig c2" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1"><img src="img/pattern-thinking.jpg" alt="The wall showing the thinking pattern" loading="lazy"></div></div>
+                    <figcaption data-d="write">Thinking</figcaption></figure><figure class="fig c2" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1"><img src="img/pattern-login.jpg" alt="The wall showing the login pattern" loading="lazy"></div></div>
+                    <figcaption data-d="write">Login</figcaption></figure></div></div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">Behind the fabric.</h2><div class="big-t"><p data-b data-d="write">I designed the embedded system: an ESP32 drives the servo grid through two PCA9685 boards and reads the sensor hub.</p></div></div>
+                <div class="grid"><figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.3333"><img src="img/attune-exploded.jpg" alt="Exploded view of the Attune wall" loading="lazy"></div><span class="note d" style="left:10.5%;top:86.5%;--l:5.9cqw"><i class="rule v" data-d="rule"></i><b data-d="write">Elastic fabric</b></span><span class="note d m1" style="left:25%;top:82%;--l:4cqw"><i class="rule v" data-d="rule"></i><b data-d="write">Wood frame</b></span><span class="note d" style="left:39%;top:65%;--l:17cqw"><i class="rule v" data-d="rule"></i><b data-d="write">Rods and buttons</b></span><span class="note u" style="left:50%;top:12%;--l:3.4cqw"><i class="rule v" data-d="rule"></i><b data-d="write">Servos</b></span><span class="note d rev m1" style="left:89%;top:53%;--l:25cqw"><i class="rule v" data-d="rule"></i><b data-d="write">ESP32</b></span></div></figure><div class="c4 tall"><ul class="nums "><li data-b><i class="rule" data-d="rule"></i><strong data-d="trace">25</strong><span data-d="write">servos, each driving one rod through a rack and gear</span></li><li data-b><i class="rule" data-d="rule"></i><strong data-d="trace">6</strong><span data-d="write">signals from one sensor hub</span></li><li data-b><i class="rule" data-d="rule"></i><strong data-d="trace">40,000+</strong><span data-d="write">sensor readings logged and analyzed</span></li></ul></div></div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">Nine rods earned the next sixteen.</h2><div class="big-t"><p data-b data-d="write">Version 1 was a 3×3 grid of servos under stretched fabric. Version 2 grew to the full 5×5 grid and added a button under every rod.</p></div></div>
+                <div class="grid">
+                    <figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:2.05"><img src="img/attune-v1.jpg" alt="The first 3 by 3 prototype on a workbench" style="object-position:50% 60%" loading="lazy"></div></div>
+                    <figcaption data-d="write">Version 1</figcaption></figure>
+                    <figure class="fig c4" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:0.9985"><img src="img/rod-closeup.jpg" alt="One rod pushing the fabric from behind" loading="lazy"></div></div>
+                    <figcaption data-d="write">One rod under the fabric</figcaption></figure>
+                    <figure class="fig c4" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.3333"><img src="img/hub.jpg" alt="Sensor hub housing and boards" style="object-position:88% 50%" loading="lazy"></div></div>
+                    <figcaption data-d="write">Sensor hub</figcaption></figure>
+                    <figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:2.7374"><img src="img/rods.jpg" alt="Six printed rods with different tips" loading="lazy"></div></div>
+                    <figcaption data-d="write">Six printed rod tips</figcaption></figure>
+                </div>
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">The wall speaks. The app explains.</h2><div class="big-t"><p data-b data-d="write">The app is a quiet companion, never a source of alerts. It shows the state of the wall, takes voice check-ins, and records every decision the agents made.</p></div></div>
+                <div class="grid"><figure class="fig c12 plain wide" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:2.194"><img src="img/attune-app.jpg" alt="Five screens of the Attune app: home, timeline, calendar, and temperature" loading="lazy"></div></div></figure></div>
+            </section>
+            <section class="sec bigs words">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">What I would test next.</h2><div class="big-t"><p data-b data-d="write">So far Attune has run as a prototype with two agents. The next step is a pilot in a real shared home, and then larger households, where more agents have to agree.</p><p data-b data-d="write">We composed the six patterns ourselves. They need to be refined with real roommates, who may read them differently than the people who designed them.</p></div></div>
+                
+            </section>
+            <section class="sec bigs">
+                <i class="rule ink" data-b data-d="rule"></i>
+                <div class="big-h"><h2 data-b data-d="write">Process boards.</h2><div class="big-t"><p data-b data-d="write">Research, flows, and iterations from the original project. Select a board to read it in full.</p></div></div>
+                <div class="sec-w boards"><div class="brow"><figure class="fig bd edge" data-b style="flex:2.316 1 0"><div class="pic"><div class="im" data-d="paint" style="--ar:2.316"><a class="zoom" href="img/b-attune-loop-l.jpg" data-t="From problem to question" data-x="Roommate conflict feeds silence, and silence feeds conflict. Three questions came out of that loop." aria-label="Enlarge From problem to question"><img src="img/b-attune-loop.jpg" srcset="img/b-attune-loop.jpg 1x, img/b-attune-loop-l.jpg 2x" alt="From problem to question. Roommate conflict feeds silence, and silence feeds conflict. Three questions came out of that loop." loading="lazy"></a></div></div><figcaption data-d="write"><b>From problem to question</b> Roommate conflict feeds silence, and silence feeds conflict. Three questions came out of that loop.</figcaption></figure><figure class="fig bd edge" data-b style="flex:1.637 1 0"><div class="pic"><div class="im" data-d="paint" style="--ar:1.637"><a class="zoom" href="img/b-attune-people-l.jpg" data-t="Two roommates" data-x="Jim stays quiet when he needs help. Jason would help, if he noticed." aria-label="Enlarge Two roommates"><img src="img/b-attune-people.jpg" srcset="img/b-attune-people.jpg 1x, img/b-attune-people-l.jpg 2x" alt="Two roommates. Jim stays quiet when he needs help. Jason would help, if he noticed." loading="lazy"></a></div></div><figcaption data-d="write"><b>Two roommates</b> Jim stays quiet when he needs help. Jason would help, if he noticed.</figcaption></figure></div><div class="brow"><figure class="fig bd edge" data-b style="flex:2.203 1 0"><div class="pic"><div class="im" data-d="paint" style="--ar:2.203"><a class="zoom" href="img/b-attune-flows-l.jpg" data-t="User flows" data-x="Checking in on the wall, answering a nudge, and reading the records." aria-label="Enlarge User flows"><img src="img/b-attune-flows.jpg" srcset="img/b-attune-flows.jpg 1x, img/b-attune-flows-l.jpg 2x" alt="User flows. Checking in on the wall, answering a nudge, and reading the records." loading="lazy"></a></div></div><figcaption data-d="write"><b>User flows</b> Checking in on the wall, answering a nudge, and reading the records.</figcaption></figure><figure class="fig bd edge nar" data-b style="flex:1.202 1 0"><div class="pic"><div class="im" data-d="paint" style="--ar:1.202"><a class="zoom" href="img/b-attune-system-l.jpg" data-t="System" data-x="Sensing, agents, wall, and app, from top to bottom." aria-label="Enlarge System"><img src="img/b-attune-system.jpg" srcset="img/b-attune-system.jpg 1x, img/b-attune-system-l.jpg 2x" alt="System. Sensing, agents, wall, and app, from top to bottom." loading="lazy"></a></div></div><figcaption data-d="write"><b>System</b> Sensing, agents, wall, and app, from top to bottom.</figcaption></figure></div><div class="brow"><figure class="fig bd" data-b style="flex:2.451 1 0"><div class="pic"><div class="im" data-d="paint" style="--ar:2.451"><a class="zoom" href="img/b-attune-parts-l.jpg" data-t="Parts and iterations" data-x="Six motion sticks, the sensor hub, and the wiring of one actuator." aria-label="Enlarge Parts and iterations"><img src="img/b-attune-parts.jpg" srcset="img/b-attune-parts.jpg 1x, img/b-attune-parts-l.jpg 2x" alt="Parts and iterations. Six motion sticks, the sensor hub, and the wiring of one actuator." loading="lazy"></a></div></div><figcaption data-d="write"><b>Parts and iterations</b> Six motion sticks, the sensor hub, and the wiring of one actuator.</figcaption></figure><figure class="fig bd edge" data-b style="flex:2.141 1 0"><div class="pic"><div class="im" data-d="paint" style="--ar:2.141"><a class="zoom" href="img/b-attune-stack-l.jpg" data-t="Tools" data-x="What we used for software, models, renders, and hardware." aria-label="Enlarge Tools"><img src="img/b-attune-stack.jpg" srcset="img/b-attune-stack.jpg 1x, img/b-attune-stack-l.jpg 2x" alt="Tools. What we used for software, models, renders, and hardware." loading="lazy"></a></div></div><figcaption data-d="write"><b>Tools</b> What we used for software, models, renders, and hardware.</figcaption></figure></div></div>
+            </section>
+            <nav class="next" aria-label="Next project" data-b><i class="rule" data-d="rule"></i><span class="mono" data-d="write">Next project</span><a data-d="trace" href="skiboundless.html">SkiBoundless</a></nav>
+            <nav class="bye" aria-label="More" data-b><i class="rule" data-d="rule"></i><a data-d="write" href="index.html#work">All work</a><a data-d="write" href="mailto:haydenwang215@gmail.com">haydenwang215@gmail.com</a><a data-d="write" href="https://www.linkedin.com/in/hw215" target="_blank" rel="noopener">LinkedIn</a></nav>
+        </article>
+    </main>
+
+    <footer class="wrap foot"><span>© 2026 Hayden Wang</span><span>Boston / Shenzhen</span></footer>
+
+    <script src="js/gsap.min.js"></script>
+    <script src="js/ScrollTrigger.min.js"></script>
+    <script src="js/glyphs.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
