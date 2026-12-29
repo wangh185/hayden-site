@@ -104,9 +104,9 @@
     /* ================= the swarm =================
        name, what it likes to draw, colour, label colour. Phones get the first three. */
     const CREW = [
-        ['Engineering', ['rule', 'paint'], '#ff5e00', '#111'],
+        ['Design', ['rule', 'paint'], '#ff5e00', '#111'],
         ['Strategy', ['trace', 'write'], '#111111', '#fff'],
-        ['Design', ['paint'], '#75726c', '#fff'],
+        ['Engineering', ['paint'], '#75726c', '#fff'],
         ['Research', ['write'], '#aaa496', '#111'],
         ['Prototyping', ['paint', 'write'], '#ffb48a', '#111']
     ].slice(0, innerWidth < 700 ? 3 : 5);
@@ -173,7 +173,7 @@
     const NS = 'http://www.w3.org/2000/svg', soft = gsap.parseEase('sine.inOut'), land = gsap.parseEase('power2.out');
     // puts the outline of a letter exactly on top of that letter: a hairline first, then the ink
     const glyph = (c, a, ink) => {
-        const st = getComputedStyle(c), big = st.fontFamily.includes('Anton'), F = window.GLYPHS[big ? 'anton' : 'i' + st.fontWeight];
+        const st = getComputedStyle(c), big = st.fontFamily.includes('Antonio'), F = window.GLYPHS[big ? 'antonio' : 'i' + st.fontWeight];
         const g = F && F.g[big ? c.textContent.toUpperCase() : c.textContent];
         if (!g) return null;
         const fs = parseFloat(st.fontSize), s = fs / F.upm, h = (F.asc + F.desc) * s;
@@ -460,16 +460,17 @@
             a.el = null; a.busy = false;
         }));
         name.classList.add('done');
-        if (!photo) dispatch($('.hero-tag'), true);
+        if (!photo) dispatch($('.role'), true);
         else photo._then = a => {
             dispatch($('.hero-tag'), true);
             if (a && !off(photo) && !a.q.length) travel(a, () => ({ x: box(photo).right + 12, y: box(photo).bottom - 88 }));
         };
         // the cursor that wrote the first paragraph rests below the text, not on top of the second one
-        $('.hero-bottom .desc')._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.intro')).left + 24, y: box($('.intro')).bottom + 10 })); };
+        $('.hero-bottom .desc')._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.intro')).left + 4, y: box($('.intro')).bottom + 16 })); };
+        $('.role')._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.role')).right + 14, y: box($('.role')).top + 4 })); };
         // the one that wrote the second paragraph rests in the open space under the name
         const second = $$('.hero-bottom .desc')[1];
-        if (second && !photo) second._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box(name).right - 210, y: box(name).bottom + 26 })); };
+        if (second && !photo) second._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.intro')).left + 128, y: box($('.intro')).bottom + 16 })); };
         [...(photo ? [photo] : []), ...$$('.hero-bottom .desc'), $('.ctas a'), ...$$('.hero-side'), ...$$('.ctas a').slice(1)].forEach(e => dispatch(e, true));
     };
 
