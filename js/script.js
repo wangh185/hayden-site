@@ -102,21 +102,23 @@
     }
 
     /* ================= the swarm =================
-       name, what it likes to draw, colour, label colour. Phones get the first three. */
+       name, what it likes to draw, colour, label colour. All five open the page; on a phone the first three go on working. */
     const CREW = [
         ['Design', ['rule', 'paint'], '#ff5e00', '#111'],
         ['Strategy', ['trace', 'write'], '#111111', '#fff'],
         ['Engineering', ['paint'], '#75726c', '#fff'],
         ['Research', ['write'], '#aaa496', '#111'],
         ['Prototyping', ['paint', 'write'], '#ffb48a', '#111']
-    ].slice(0, innerWidth < 700 ? 3 : 5);
+    ];
+    // the two curves of the whole site. swing: sets off slowly, gathers speed, lands softly (journeys). flow: the same, gentler (drawing)
+    const curve = (x1, y1, x2, y2) => { const b = (p, q, t) => 3 * p * t * (1 - t) ** 2 + 3 * q * t * t * (1 - t) + t ** 3; return x => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x; for (let i = 0; i < 18; i++) { if (b(x1, x2, t) < x) lo = t; else hi = t; t = (lo + hi) / 2; } return b(y1, y2, t); }; };
+    const swing = curve(.66, 0, .14, 1), flow = curve(.5, 0, .42, 1);
     const layer = $('#agents');
     const mk = (cls, inner = '') => { const d = document.createElement('div'); d.className = cls; d.innerHTML = inner; layer.append(d); return d; };
     const AG = CREW.map(([name, likes, color, ink], i) => {
         const a = { name, likes, color, q: [], busy: false, el: null, job: null, k: 1 };
-        a.bx = mk('bx', '<i></i><i></i><i></i><i></i>'); a.sides = $$('i', a.bx);
         a.cur = mk('cur', `<svg width="22" height="22" viewBox="0 0 24 24"><path d="M3 2l7.6 19.2 2.7-8 7.9-2.8z" fill="${color}" stroke="${ink === '#111' && color !== '#ff5e00' ? '#111' : '#fff'}" stroke-width="1" stroke-linejoin="round"/></svg><span>${name}</span>`);
-        [a.bx, a.cur].forEach(e => { e.style.setProperty('--c', color); e.style.setProperty('--ink', ink); });
+        a.cur.style.setProperty('--c', color); a.cur.style.setProperty('--ink', ink);
         a.x = innerWidth / 2 + (i - (CREW.length - 1) / 2) * Math.min(150, innerWidth * .27) - 40; a.y = innerHeight / 2 - 20;
         gsap.set(a.cur, { x: a.x, y: a.y, scale: 0, opacity: 0 });
         return a;
@@ -132,12 +134,12 @@
         gsap.set(a.cur, { x: a.x, y: a.y });
     };
     // one movement; ends at once when the visitor has scrolled the target away
-    const drive = (a, dur, ease, tick) => new Promise(res => {
+    const drive = (a, dur, ease, tick, early = 2) => new Promise(res => {
         if (a.el && off(a.el)) { res(); return; }
         const o = { p: 0 };
         const tw = gsap.to(o, {
             p: 1, duration: dur * SLOW * a.k, ease, onComplete: res,
-            onUpdate: () => { tick(o.p); if (o.p < 1 && a.el && off(a.el)) { tw.kill(); res(); } }
+            onUpdate: () => { tick(o.p); if (o.p > early || (o.p < 1 && a.el && off(a.el))) { tw.kill(); res(); } } // early: the next movement takes over before this one has quite come to rest
         });
     });
     const travel = (a, target) => {
@@ -145,10 +147,13 @@
         const sx = a.x, sy = a.y, t0 = target(), far = Math.hypot(t0.x - sx, t0.y - sy);
         if (far < 6) return Promise.resolve();
         // slow start, quick middle, soft landing
-        return drive(a, clamp(far / 1400, .28, .65), 'power3.inOut', p => {
-            const t = target(), arc = Math.sin(p * Math.PI) * Math.min(70, far * .14), d = Math.hypot(t.x - sx, t.y - sy) || 1;
+        const fly = a.fly; a.fly = null;
+        const dur = fly ? fly.dur : clamp(far / 1150, .42, .8), bow = fly ? fly.bow : Math.min(110, far * .2) * (a.turn = -(a.turn || 1));
+        const go = () => drive(a, dur, swing, p => {
+            const t = target(), arc = Math.sin(p * Math.PI) * bow, d = Math.hypot(t.x - sx, t.y - sy) || 1;
             place(a, lerp(sx, t.x, p) + (t.y - sy) / d * arc, lerp(sy, t.y, p) - (t.x - sx) / d * arc);
-        });
+        }, fly && fly.land ? 2 : .985);
+        return fly && fly.wait ? new Promise(res => gsap.delayedCall(fly.wait, res)).then(go) : go();
     };
 
     /* ================= letters ================= */
@@ -203,7 +208,7 @@
         const first = chars[0];
         await travel(a, () => ({ x: box(first).left, y: box(first).top + box(first).height * .5 }));
         const n = chars.length, span = each * overlap, total = (n - 1) * each + span, G = [];
-        await drive(a, total, 'sine.inOut', p => {
+        await drive(a, total, flow, p => {
             const t = p * total;
             for (let i = 0; i < n; i++) {
                 const q = clamp((t - i * each) / span);
@@ -216,30 +221,10 @@
             if (a.ghost) return;
             const i = Math.min(n - 1, Math.floor(t / each));
             if (G[i] && G[i].pen) { const P = G[i].pen(clamp((t - i * each) / span)); place(a, lerp(a.x, P.x, .36), lerp(a.y, P.y, .36)); }
-        });
+        }, .965);
     };
 
     /* ================= four ways to draw ================= */
-    // follows an element with four real lines, one after the other
-    const follow = (a, el) => { const R = box(el); gsap.set(a.bx, { x: R.left, y: R.top, width: R.width, height: R.height }); return R; };
-    const outline = async (a, el) => {
-        if (a.ghost) return;
-        await travel(a, () => ({ x: box(el).left, y: box(el).top }));
-        if (off(el) || parseFloat(getComputedStyle(el).borderTopLeftRadius) > 8) return; // round tags are only filled in
-        const R0 = follow(a, el), per = (R0.width + R0.height) * 2, part = [R0.width, R0.height, R0.width, R0.height].map(v => v / per);
-        gsap.killTweensOf([a.bx, a.fade]);
-        a.sides.forEach(s => { s.style.transform = 'scale(0)'; });
-        gsap.set(a.bx, { opacity: 1 });
-        await drive(a, clamp(per / 4600, .3, .52), 'sine.inOut', p => {
-            const R = follow(a, el); let left = p, x = R.left, y = R.top;
-            part.forEach((len, i) => {
-                const f = soft(clamp(left / len)); left -= len;
-                a.sides[i].style.transform = i % 2 ? `scale(1,${f})` : `scale(${f},1)`;
-                if (f > 0) [x, y] = [[R.left + R.width * f, R.top], [R.right, R.top + R.height * f], [R.right - R.width * f, R.bottom], [R.left, R.bottom - R.height * f]][i];
-            });
-            place(a, x, y);
-        });
-    };
     // brush: wide strokes with a rounded head; it slows down at every turn
     const strokes = (W, H, n) => {
         const S = 12, head = Math.min(38, W * .1, H / n * .5), ph = Math.random() * 6;
@@ -288,7 +273,7 @@
             const W = el.offsetWidth, H = el.offsetHeight, up = el.classList.contains('v'), rise = up && el.parentElement.classList.contains('u');
             el.classList.add('live');
             // leader lines on a product are short, page rules are long
-            await drive(a, up || W < 200 ? .4 : clamp(W / 1500, .5, 1.1), up || W < 200 ? 'power2.inOut' : 'expo.inOut', p => {
+            await drive(a, up || W < 200 ? .55 : .95, swing, p => {
                 el.style.transform = up ? `scaleY(${p})` : `scaleX(${p})`;
                 const R = box(el);
                 place(a, up ? R.left : R.left + W * p, up ? (rise ? R.bottom - H * p : R.top + H * p) : R.top);
@@ -300,8 +285,9 @@
             const ink = getComputedStyle(el).color, slash = getComputedStyle(html).getPropertyValue('--acc').trim();
             const n = el._chars.length, inkOf = c => (c.closest('.sl') ? slash : ink);
             // many letters are in the air at once, so a title flows in as one movement
-            const each = Math.min(fs > 40 ? .06 : .034, .95 / n);
-            await drawLetters(a, el._chars, each, (fs > 40 ? .8 : .6) / each, inkOf);
+            // three volumes: a section title is a performance, a project name is a touch, everything else does not wait at all
+            const show = el.classList.contains('s-title'), each = Math.min(show ? .075 : .036, (show ? .8 : .42) / n);
+            await drawLetters(a, el._chars, each, (show ? 1.05 : .6) / each, inkOf);
         },
         async write(a, el) {
             const W = el.offsetWidth, H = el.offsetHeight;
@@ -342,7 +328,7 @@
             await travel(a, () => ({ x: box(el).left, y: box(el).top + box(el).height * .5 }));
             el.classList.add('live');
             const span = .34, lag = (.66 - span) / Math.max(1, n - 1), lean = vb.height * .45;
-            await drive(a, 1.35, 'sine.inOut', p => {
+            await drive(a, 1.3, flow, p => {
                 L.forEach((l, i) => l.q.setAttribute('stroke-dashoffset', 1 - soft(clamp((p - i * lag) / span))));
                 const x = lerp(-lean, vb.width + lean, soft(clamp((p - .3) / .7)));
                 edge.setAttribute('points', `-20,-20 ${x + lean},-20 ${x - lean},${vb.height + 20} -20,${vb.height + 20}`);
@@ -353,23 +339,23 @@
             });
         },
         async paint(a, el) {
-            const W = el.offsetWidth, H = el.offsetHeight, n = clamp(Math.round(H / 84), 2, 7), brush = strokes(W, H, n);
-            await outline(a, el);
+            const W = el.offsetWidth, H = el.offsetHeight, n = clamp(Math.round(H / 125), 2, 5), brush = strokes(W, H, n);
+            await travel(a, () => ({ x: box(el).left, y: box(el).top })); // no empty frame first: the picture starts at once
             el.classList.add('live');
             el.style.clipPath = brush(0).css;
             // the picture starts a touch large and eases down into its frame while it is painted
-            const img = $('img', el), dur = clamp(n * W / 2400, .55, 1.8);
-            if (img) gsap.fromTo(img, { scale: 1.08 }, { scale: 1, duration: dur + 1, ease: 'expo.out', clearProps: 'transform' });
-            await drive(a, dur, 'sine.inOut', p => {
+            const img = $('img', el), dur = clamp(n * W / 1900, .85, 1.45);
+            if (img) gsap.fromTo(img, { scale: 1.08 }, { scale: 1, duration: dur + .7, ease: 'expo.out', clearProps: 'transform' });
+            await drive(a, dur, flow, p => {
                 const s = brush(p); el.style.clipPath = s.css;
                 if (a.ghost) return;
-                const R = follow(a, el); place(a, R.left + s.x, R.top + clamp(s.y, 0, H));
+                const R = box(el); place(a, R.left + s.x, R.top + clamp(s.y, 0, H));
             });
-            if (!a.ghost) { const o = a.fade = { p: 0 }; gsap.to(o, { p: 1, duration: .6, ease: 'power2.out', onUpdate: () => { follow(a, el); a.bx.style.opacity = 1 - o.p; } }); }
         }
     };
 
     /* ================= targets ================= */
+    const TEAM = innerWidth < 700 ? AG.slice(0, 3) : AG;
     const partsOf = el => (el.hasAttribute('data-d') ? [el] : $$('[data-d]', el));
     $$('[data-d="trace"]').forEach(el => { el.setAttribute('aria-label', el.textContent.replace(/\s*\/\s*$/, '').trim()); el._chars = splitLetters(el); });
     const settle = p => {
@@ -391,7 +377,7 @@
         if (el._done || el._solo) return;
         el._solo = true;
         await ready(picture(el));
-        await Promise.all(partsOf(el).filter(p => p.getClientRects().length).map(p => DRAW[p.dataset.d](ghost(p), p).then(() => settle(p))));
+        await Promise.all(partsOf(el).filter(p => p.getClientRects().length && !p.classList.contains('done') && (p.dataset.d !== 'rule' || byHand(p))).map(p => DRAW[p.dataset.d](ghost(p), p).then(() => settle(p))));
         finish(el);
     };
     const pump = async a => {
@@ -405,15 +391,13 @@
             a.job = el;
             await ready(picture(el));
             for (const p of partsOf(el)) {
+                if (p.classList.contains('done') || (p.dataset.d === 'rule' && !byHand(p))) continue;
                 if (off(p) || !p.getClientRects().length) { settle(p); continue; }
-                // the line above a row draws itself while the cursor already writes the words
-                if (p.dataset.d === 'rule' && p.offsetWidth > 260) { DRAW.rule(ghost(p), p).then(() => settle(p)); continue; }
                 a.el = p;
                 await DRAW[p.dataset.d](a, p);
                 a.el = null;
                 settle(p);
             }
-            if (a.bx.style.opacity === '1') a.bx.style.opacity = 0;
             a.job = null;
             finish(el, a);
         }
@@ -421,19 +405,32 @@
         a.cur.classList.add('idle');
     };
     const load = a => a.q.length + (a.busy ? 1 : 0);
-    const dispatch = (el, force) => {
+    const under = p => {
+        const img = $('img', p); if (!img || !p.classList.contains('im') || p._under || !img.naturalWidth) return;
+        const u = p.cloneNode(false), i = img.cloneNode(); u.removeAttribute('data-d'); u.classList.add('under'); i.alt = ''; u.setAttribute('aria-hidden', 'true');
+        u.style.cssText += `;position:absolute;left:${p.offsetLeft}px;top:${p.offsetTop}px;width:${p.offsetWidth}px;height:${p.offsetHeight}px`; u.append(i); p.before(u); p._under = u;
+        const tidy = p._tidy; p._tidy = () => { if (tidy) tidy(); u.remove(); p._under = null; };
+    };
+    const plain = p => /^write/.test(p.dataset.d) || p.classList.contains('btn') || !!p.closest('.nums');
+    const byHand = p => p.dataset.d === 'rule' && !!p.closest('.ledger, .steps, .feat > .rule');
+    const dispatch = el => {
         if (el._done || el._sent) return;
         el._sent = true;
         if (off(el)) { finish(el); return; }
-        const kind = partsOf(el)[0].dataset.d, fans = AG.filter(x => x.likes.includes(kind)).sort((x, y) => x.likes.indexOf(kind) - y.likes.indexOf(kind));
-        if (el.dataset.d === 'rule') { solo(el); return; }
-        // someone who likes this work and is free, then anyone free, then the shortest queue
-        const a = fans.find(x => !load(x)) || AG.find(x => !load(x)) || AG.reduce((m, x) => (load(x) < load(m) ? x : m));
-        if (!force && load(a) > 1) { solo(el); return; }
+        // content first: words and buttons are simply there, lines draw themselves; cursors only take titles, pictures and logos
+        const rest = partsOf(el).filter(p => {
+            if (plain(p) || !p.getClientRects().length) { settle(p); return false; }
+            if (p.dataset.d === 'rule' && !byHand(p)) { DRAW.rule(ghost(p), p).then(() => settle(p)); return false; }
+            return true;
+        });
+        rest.forEach(p => { if (p.dataset.d === 'paint') under(p); });
+        if (!rest.length) { el._done = true; if (el._then) el._then(); return; }
+        const kind = rest[0].dataset.d, fans = TEAM.filter(x => x.likes.includes(kind)).sort((x, y) => x.likes.indexOf(kind) - y.likes.indexOf(kind));
+        // someone who likes this work and is free, then anyone free; nobody free: it draws itself, so the page never waits
+        const a = fans.find(x => !load(x)) || TEAM.find(x => !load(x));
+        if (!a) { solo(el); return; }
         a.q.push(el);
         pump(a);
-        // nobody got to it in time: it draws itself, so the page never waits
-        if (!force) gsap.delayedCall(.65, () => { if (a.job !== el) solo(el); });
     };
 
     /* ================= opening ================= */
@@ -450,36 +447,49 @@
     };
     if (photo) { snap(); if (document.fonts) document.fonts.ready.then(snap); addEventListener('resize', snap); }
     const opening = async () => {
-        // everyone draws a few letters of the name
+        // on a wide screen everyone comes to rest beside something they had a hand in; elsewhere they leave
+        const [de, st, en, re, pr] = AG, B = $$('.ctas a'), seats = innerWidth > 1000 && pr ? [
+            [de, () => ({ x: box($('.role')).right + 14, y: box($('.role')).top + 4 })], [st, () => ({ x: box(B[0]).left + 4, y: box(B[0]).bottom + 4 })], [en, () => ({ x: box(B[2]).left + 4, y: box(B[2]).bottom + 4 })],
+            [re, () => ({ x: box($('.intro')).left + 4, y: box($('.intro')).bottom + 16 })], [pr, () => ({ x: box($('.intro')).left + 128, y: box($('.intro')).bottom + 16 })]] : [];
+        // everyone draws a few letters of the name, and leaves as soon as their own are done
         const per = nameChars.length / AG.length;
         await Promise.all(AG.map(async (a, i) => {
             const mine = nameChars.slice(Math.round(i * per), Math.round((i + 1) * per));
             a.busy = true; a.el = name; a.cur.classList.remove('idle');
-            await drawLetters(a, mine, .52, 1.7, () => '#111');
+            await drawLetters(a, mine, mine.length > 2 ? .24 : .36, 2.3, () => '#111');
             mine.forEach(c => { c.classList.add('on'); $$('.g', c).forEach(g => g.remove()); });
             a.el = null; a.busy = false;
+            if (seats[i] && !a.q.length) { a.fly = { dur: 1.05, bow: i % 2 ? 60 : -60, land: true }; travel(...seats[i]); }
         }));
         name.classList.add('done');
-        if (!photo) dispatch($('.role'), true);
-        else photo._then = a => {
-            dispatch($('.hero-tag'), true);
-            if (a && !off(photo) && !a.q.length) travel(a, () => ({ x: box(photo).right + 12, y: box(photo).bottom - 88 }));
-        };
-        // the cursor that wrote the first paragraph rests below the text, not on top of the second one
-        $('.hero-bottom .desc')._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.intro')).left + 4, y: box($('.intro')).bottom + 16 })); };
-        $('.role')._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.role')).right + 14, y: box($('.role')).top + 4 })); };
-        // the one that wrote the second paragraph rests in the open space under the name
-        const second = $$('.hero-bottom .desc')[1];
-        if (second && !photo) second._then = a => { if (a && innerWidth > 1000 && !a.q.length) travel(a, () => ({ x: box($('.intro')).left + 128, y: box($('.intro')).bottom + 16 })); };
-        [...(photo ? [photo] : []), ...$$('.hero-bottom .desc'), $('.ctas a'), ...$$('.hero-side'), ...$$('.ctas a').slice(1)].forEach(e => dispatch(e, true));
+        AG.forEach(a => { if (!a.busy) a.cur.classList.add('idle'); });
     };
 
     /* ================= scroll ================= */
     const scenes = () => {
         $$('[data-b]:not([data-manual])').forEach(el => ScrollTrigger.create({
-            trigger: el, once: true, onEnter: () => dispatch(el), start: partsOf(el)[0].dataset.d === 'paint' && el.offsetHeight > 120 ? '25% bottom' : 'top 94%'
+            // someone who is flicking through gets everything at once
+            trigger: el, once: true, onEnter: self => (Math.abs(self.getVelocity()) > 14000 ? finish(el) : dispatch(el)), start: el.classList.contains('s-title') ? 'top 86%' : partsOf(el).every(p => plain(p) || p.dataset.d === 'rule') ? 'top 102%' : 'top 95%'
         }));
         gsap.to('.progress', { scaleX: 1, ease: 'none', scrollTrigger: { start: 0, end: 'max', scrub: true } });
+        const mail = $('.big-mail'), reach = $('.reach');
+        if (mail) {
+            const seatOf = i => () => { const m = box(mail), f = box($('.reach .btn')), low = innerWidth < 700; return low ? { x: f.right + 18 + (i % 2) * 112, y: f.top - 4 + [0, 16, 41, 57, 82][i] } : { x: m.left + [.02, .24, .45, .69, .89][i] * Math.max(m.width, 540), y: m.bottom + [22, 44, 16, 50, 26][i] }; };
+            let here = false;
+            const hold = () => AG.forEach((a, i) => { if (a.home && !a.busy) { const t = seatOf(i)(); place(a, t.x, t.y); } });
+            const come = (a, i) => {
+                if (!here) return;
+                if (a.busy || a.q.length) { gsap.delayedCall(.25, come, [a, i]); return; } // still drawing: comes when it is done
+                a.cur.classList.remove('idle'); a.fly = { dur: 1.25, bow: (i % 2 ? 1 : -1) * Math.min(120, innerWidth * .12), land: true };
+                a.busy = true; travel(a, seatOf(i)).then(() => { a.busy = false; a.home = here; if (!here) a.cur.classList.add('idle'); });
+            };
+            new IntersectionObserver(list => {
+                const now = list[list.length - 1].isIntersecting; if (now === here) return;
+                here = now;
+                if (here) { AG.forEach((a, i) => gsap.delayedCall(.35 + i * .13, come, [a, i])); gsap.ticker.add(hold); }
+                else { gsap.ticker.remove(hold); AG.forEach(a => { a.home = false; if (!a.busy) a.cur.classList.add('idle'); }); }
+            }, { rootMargin: '0px 0px -8% 0px', threshold: .5 }).observe(reach);
+        }
         // resting cursors leave as soon as the visitor scrolls
         addEventListener('scroll', () => { if (scrollY > 30) html.classList.add('moved'); }, { passive: true });
         $$('a[href^="#"]').forEach(link => link.addEventListener('click', ev => {
@@ -514,25 +524,51 @@
         return;
     }
     html.classList.add('loading');
-    const spawn = gsap.timeline();
-    AG.forEach((a, i) => spawn.to(a.cur, { scale: 1, opacity: 1, duration: .8, ease: 'expo.out', clearProps: 'opacity' }, .1 + i * .56 / (CREW.length - 1)));
-    const hero = !photo ? null : Promise.race([$('img', photo).decode().catch(() => { }), new Promise(r => setTimeout(r, 4000))]);
-    Promise.all([fonts, hero, spawn.then()]).then(() => {
+    // the cursors open the page large enough to read: a row on a wide screen, a staircase on a phone
+    const small = innerWidth < 700, wide = AG.map(a => 17 + $('span', a.cur).offsetWidth), gap = small ? 0 : innerWidth * .018;
+    const big = small ? Math.min(2.5, innerWidth * .74 / Math.max(...wide), innerHeight * .74 / (AG.length * 50)) : Math.min(2.9, (innerWidth * .86 - gap * (AG.length - 1)) / wide.reduce((s, w) => s + w, 0));
+    let run = (innerWidth - (wide.reduce((s, w) => s + w, 0) * big + gap * (AG.length - 1))) / 2;
+    AG.forEach((a, i) => {
+        if (small) { a.x = innerWidth * .5 - Math.max(...wide) * big * .5 + (i - (AG.length - 1) / 2) * innerWidth * .035; a.y = innerHeight * .5 + (i - (AG.length - 1) / 2) * 50 * big - 21 * big; }
+        else { a.x = run; a.y = innerHeight * .5 - 21 * big; run += wide[i] * big + gap; }
+        gsap.set(a.cur, { x: a.x, y: a.y, scale: 1, opacity: 0 });
+    });
+    // one camera, one movement: the words are largest when they appear and at once begin to recede, very slowly, then faster, then they settle.
+    // the zoom is geometric (every moment shrinks by the same share), and only a transform moves, so no step shows
+    const seat = AG.map(a => ({ x: a.x, y: a.y })), mx = innerWidth / 2, my = innerHeight / 2, cam = { p: 0 }, recede = curve(.78, .04, .4, 1), near = 1.06;
+    let fine = big; // the size the words are drawn at: large while they are large, final before they arrive
+    AG.forEach(a => { gsap.set(a.cur, { transformOrigin: '0 0' }); a.cur.style.setProperty('--k', big); });
+    const see = () => {
+        const z = near * Math.pow(1 / (big * near), cam.p), spread = small ? 1 : 1 + .3 * cam.p;
+        if (fine !== 1 && z * big < 1.55) { fine = 1; AG.forEach(a => a.cur.style.removeProperty('--k')); }
+        AG.forEach((a, i) => { a.x = mx + (seat[i].x - mx) * z * spread; a.y = my + (seat[i].y - my) * z; gsap.set(a.cur, { x: a.x, y: a.y, scale: z * big / fine }); });
+    };
+    see();
+    AG.forEach((a, i) => gsap.to(a.cur, { opacity: 1, duration: .38, delay: .03 + i * .045, ease: 'sine.out', clearProps: 'opacity' }));
+    const recedes = gsap.to(cam, { p: 1, duration: 2.3, delay: .05, ease: recede, onUpdate: see });
+    // whoever starts to scroll, tap, or type does not want to watch: the rest runs three times as fast
+    const hurry = () => gsap.globalTimeline.timeScale(3), ways = ['wheel', 'touchmove', 'keydown', 'pointerdown'];
+    ways.forEach(w => addEventListener(w, hurry, { passive: true, once: true }));
+    Promise.all([fonts, new Promise(r => gsap.delayedCall(2.06, r))]).then(() => {
         scenes();
         ScrollTrigger.refresh();
+        // the words are small and at rest: only now the black opens, and they set off for the name one after the other
+        recedes.progress(1).kill();
+        AG.forEach((a, i) => { a.cur.style.opacity = ''; a.fly = { dur: .95, wait: .02 + i * .055, bow: (i % 2 ? 1 : -1) * Math.min(120, innerWidth * .14) }; });
+        const drawn = opening();
         gsap.timeline()
-            .to('#loader .l', { xPercent: -101, duration: .9, ease: 'expo.inOut', force3D: true }, .35)
-            .to('#loader .r', { xPercent: 101, duration: .9, ease: 'expo.inOut', force3D: true }, '<')
-            .call(() => html.classList.remove('loading'), null, '-=.3')
+            .to('#loader .l', { xPercent: -101, duration: 1.05, ease: swing, force3D: true }, 0)
+            .to('#loader .r', { xPercent: 101, duration: 1.05, ease: swing, force3D: true }, '<')
+            .call(() => { html.classList.remove('loading'); $$('[data-manual]').forEach((el, i) => gsap.delayedCall(i * .07, () => finish(el))); }, null, .38)
             .call(() => {
                 $('#loader').remove();
                 html.classList.remove('locked');
                 const deep = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
                 if (deep) deep.scrollIntoView();
-            })
-            .call(opening, null, .85)
-            // fetch the rest in the background, so a picture is ready before a cursor reaches it
-            .call(() => $$('img').forEach(img => { img.loading = 'eager'; }), null, 1.6);
+                // fetch the rest in the background, so a picture is ready before a cursor reaches it
+                $$('img').forEach(img => { img.loading = 'eager'; });
+            });
+        drawn.then(() => { gsap.globalTimeline.timeScale(1); ways.forEach(w => removeEventListener(w, hurry)); });
     });
 })();
 

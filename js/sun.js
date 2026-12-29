@@ -20,7 +20,7 @@
     };
     const tone = k => `255,${Math.round(150 - 56 * Math.min(1, k * 1.3))},${Math.round(74 - 74 * Math.min(1, k * 1.3))}`;
     const draw = () => {
-        const e = 1 - Math.pow(1 - up, 3), y0 = cy + (1 - e) * (low - cy + r + 4);
+        const e = Math.pow(up, 1.35) * (1 + 1.35 * (1 - up)), y0 = cy + (1 - e) * (low - cy + r + 4);
         pen.setTransform(D, 0, 0, D, 0, 0); pen.clearRect(0, 0, W, H);
         // the wash of colour: strongest inside the sun, gone long before the edges of the page
         const R = r * 1.95, w = pen.createRadialGradient(cx, y0, 0, cx, y0, R); [[0, .20], [.3, .165], [.5, .10], [.68, .045], [.85, .012], [1, 0]].forEach(([s, a]) => w.addColorStop(s, `rgba(255,122,40,${a * e})`));
@@ -41,7 +41,7 @@
             pen.fillStyle = g; pen.fillRect(x - half, low + d - t / 2, half * 2, t);
         }
     };
-    const loop = now => { if (!seen || document.hidden) { last = 0; return; } const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt; if (lit) up = Math.min(1, up + dt / 3.6); draw(); requestAnimationFrame(loop); };
+    const loop = now => { if (!seen || document.hidden) { last = 0; return; } const dt = Math.min(.05, (now - last) / 1000 || 0); last = now; clock += dt; if (lit) up = Math.min(1, up + dt / 3.4); draw(); requestAnimationFrame(loop); };
     const begin = quick => { if (lit) return; size(); lit = true; if (quick) up = 1; if (calm) { up = 1; draw(); return; } requestAnimationFrame(loop); };
     const refit = () => requestAnimationFrame(() => { size(); if (lit) draw(); }); // a new size empties the canvas, so draw at once
     addEventListener('resize', refit); if (document.fonts) document.fonts.ready.then(refit);

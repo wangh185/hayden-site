@@ -74,9 +74,9 @@ html:not(.js) #loader { display: none; }
 #agents { position: fixed; inset: 0; z-index: 85; pointer-events: none; overflow: hidden; }
 .loading #agents { z-index: 101; }
 .cur { position: absolute; top: 0; left: 0; will-change: transform; transition: opacity .6s var(--out); }
-.cur svg { display: block; }
-.cur span { position: absolute; left: 17px; top: 19px; white-space: nowrap; font-family: var(--mono); font-size: 11.5px; font-weight: 500; letter-spacing: 0; line-height: 1.5; background: var(--c); color: var(--ink); padding: 3px 7px; border-radius: 2px; }
-.loading .cur span { box-shadow: 0 0 0 1px rgba(255,255,255,.4); }
+.cur svg { display: block; width: calc(22px * var(--k, 1)); height: calc(22px * var(--k, 1)); }
+.cur span { position: absolute; left: calc(17px * var(--k, 1)); top: calc(19px * var(--k, 1)); white-space: nowrap; font-family: var(--mono); font-size: calc(11.5px * var(--k, 1)); font-weight: 500; letter-spacing: 0; line-height: 1.5; background: var(--c); color: var(--ink); padding: calc(3px * var(--k, 1)) calc(7px * var(--k, 1)); border-radius: calc(2px * var(--k, 1)); }
+  .loading .cur span { box-shadow: 0 0 0 calc(1px * var(--k, 1)) rgba(255,255,255,.4); }
 .moved .cur.idle { opacity: 0; transition: opacity .8s var(--out) .4s; }
 .bx { position: absolute; top: 0; left: 0; opacity: 0; }
 .bx i { position: absolute; background: var(--c); opacity: .7; }
@@ -456,7 +456,7 @@ dialog.view { width: 100vw; height: 100dvh; max-width: none; max-height: none; b
     .steps h3 { margin-top: 10px; }
     .reach .big-mail, .reach .fit { grid-column: 1 / 13; }
     .big-mail { font-size: 7.4vw; }
-    .cur span { font-size: 11px; }
+    .cur span { font-size: calc(11px * var(--k, 1)); }
     .say > .fit { margin-top: 4px; } .nums.stack { margin-top: 10px; } .nums.stack strong { min-width: 0; }
 }
 
@@ -740,3 +740,16 @@ dialog.view { width: 100vw; height: 100dvh; max-width: none; max-height: none; b
     #home ~ .scene { padding-top: 66px; } .proj.feat { padding-bottom: 52px; } #lumolink { padding-bottom: 60px; } .top .kind { gap: 6px; font-size: 14px; margin-top: 16px; } .top .kind span { padding: 6px 10px 7px; }
     .about .steps { grid-template-columns: 1fr 1fr; gap: 0 14px; } .about .steps li { display: flex; align-items: baseline; gap: 12px; padding: 14px 0 20px; } .about .steps h3 { margin: 0; }
 }
+
+/* v8.6: content first. Words and buttons are there as soon as they are on screen; titles stand in pale grey until a cursor inks them; a picture has a quiet ground while it is painted */
+.js [data-d^="write"] { transition: opacity .3s linear; } .js .btn[data-d] { transition: opacity .3s linear, background .5s var(--out), color .5s var(--out), border-color .5s var(--out); }
+.js [data-d="trace"]:not(.done) { opacity: 1; } .js [data-d="trace"]:not(.done) .c:not(.on) { color: transparent; color: color-mix(in srgb, currentColor 15%, transparent); }
+.js .pic:has(> .im[data-d]:not(.done)) { background: #f4f3f1; }
+
+/* v8.7: the underdrawing of a picture, and words that arrive a little more softly */
+.im.under { z-index: 0; opacity: .2; filter: grayscale(1); pointer-events: none; animation: under .5s linear; } .im.under + .im { z-index: 1; } @keyframes under { from { opacity: 0; } }
+.js [data-d^="write"] { transition: opacity .5s ease-out; } .js .btn[data-d] { transition: opacity .5s ease-out, background .5s var(--out), color .5s var(--out), border-color .5s var(--out); }
+
+/* v9.0: section titles carry no news, so they may start from an empty page; numbers simply darken into place */
+.js .s-title[data-d="trace"]:not(.done) .c:not(.on) { color: transparent; }
+.js .nums .c { transition: color .5s ease-out; }
