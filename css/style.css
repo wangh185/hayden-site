@@ -725,3 +725,18 @@ dialog.view { width: 100vw; height: 100dvh; max-width: none; max-height: none; b
 .role { font-size: clamp(23px, 1.8vw, 31px); }
 .kind { gap: 7px; font-size: 14.5px; font-weight: 600; line-height: 1.2; } .kind span, .kind span + span { margin: 0; padding: 6px 11px 7px; border: 1px solid var(--ink); transition: border-color .5s var(--out); } .js .kind:not(.done) span { border-color: transparent; }
 .top .kind { margin-top: 20px; font-size: 15px; gap: 8px; } .top .kind span { padding: 7px 13px 8px; } .item .cap .kind { margin: 14px 0 13px; }
+
+/* v8.5: on a phone the first page is a summary. One large picture per project, the numbers in one row, cards without the small print; the full story stays on the project pages and on larger screens */
+.sm { display: none; }
+@media (max-width: 640px) {
+    .lg, .feat .say > p:not(.lead), .trio .cap .mono, .trio .cap .go, #drift .kind span:nth-child(3), #zyyo .kind span:nth-child(3), .ledger.edu .big .txt p:not(.lead), .ledger.edu li:not(.big) .txt p:nth-child(2), .about .steps p, .about .a9 { display: none !important; } .sm { display: block; } .who .sm { display: inline; }
+    .feat .duo, .feat .duo.even, .feat .duo.rev { grid-template-columns: 1fr; } .feat .duo > .fig { height: 76cqw; } #skiboundless .duo > .fig { height: 100cqw; } #lumolink .duo > .fig { height: 66.7cqw; }
+    #attune .duo > .fig:nth-child(2), #skiboundless .duo > .fig:nth-child(2), #lumolink .duo > .fig:nth-child(1) { display: none; }
+    .feat .nums.stack { grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 6px; } .feat .nums.stack li, .feat .nums.stack li:last-child { flex-direction: column; align-items: flex-start; gap: 6px; padding: 12px 0 0; } .feat .nums.stack strong { width: auto; font-size: 33px; } .feat .nums.stack li > span { font-size: 14.5px; line-height: 1.3; }
+    .trio { gap: 0 !important; } .trio .item { position: relative; grid-template-columns: 31% 1fr; gap: 0 16px; padding: 18px 0; border-top: 1px solid var(--line); } .trio .item:first-child { border-top: 0; padding-top: 0; }
+    .trio .pic .im, .trio .soon { aspect-ratio: 1 !important; } .trio .cap h4 { font-size: 26px; } .trio .cap p { margin: 0; font-size: 15.5px; line-height: 1.4; } .item .cap .kind { margin: 9px 0 9px; gap: 5px; font-size: 13px; } .item .cap .kind span { padding: 4px 7px 5px; }
+    .trio .cap h4 a::after { content: ""; position: absolute; inset: 0; z-index: 2; }
+    #pitch-room .soon > span { display: none; } #pitch-room .soon strong { left: 12px; bottom: 9px; font-size: 27px; line-height: 1.04; }
+    #home ~ .scene { padding-top: 66px; } .proj.feat { padding-bottom: 52px; } #lumolink { padding-bottom: 60px; } .top .kind { gap: 6px; font-size: 14px; margin-top: 16px; } .top .kind span { padding: 6px 10px 7px; }
+    .about .steps { grid-template-columns: 1fr 1fr; gap: 0 14px; } .about .steps li { display: flex; align-items: baseline; gap: 12px; padding: 14px 0 20px; } .about .steps h3 { margin: 0; }
+}
