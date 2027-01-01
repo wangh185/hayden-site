@@ -708,6 +708,7 @@ dialog.view { width: 100vw; height: 100dvh; max-width: none; max-height: none; b
 .hud .logo i { font-style: normal; font-weight: 400; color: var(--mute); }
 .edu .txt .lead { color: var(--ink) !important; font-size: clamp(17.5px, 1.3vw, 19.5px) !important; font-weight: 500; line-height: 1.4 !important; text-wrap: balance; }
 @media (max-width: 640px) { #home { --h: min(39.5vh, 100vw); --t: calc(80px + 1.6vh); } }
+@media (max-width: 640px) and (max-height: 760px) { .now .tall { display: none; } }
 @media (max-width: 640px) and (max-height: 720px) { #home { --h: 31vh; --t: 80px; } }
 
 /* v8.3: the sunrise behind the name, and what kind of work each project was */
