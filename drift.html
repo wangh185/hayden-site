@@ -5,11 +5,11 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Drift | Hayden Wang</title>
     <meta name="claude:search" content="Project page for Drift, haptic navigation for runners with two vibrating wristbands and an app that builds a route from a spoken wish. Shows the concept film, body tests, printed prototypes, and screens.">
-    <meta name="description" content="Haptic navigation for runners: two wristbands that say left or right, on a route described in your own words.">
+    <meta name="description" content="Screen-free navigation for runners, pairing haptic wearables with natural-language routing.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Hayden Wang">
     <meta property="og:title" content="Drift | Hayden Wang">
-    <meta property="og:description" content="Haptic navigation for runners: two wristbands that say left or right, on a route described in your own words.">
+    <meta property="og:description" content="Screen-free navigation for runners, pairing haptic wearables with natural-language routing.">
     <meta property="og:image" content="https://haotianwang.online/img/og.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="theme-color" content="#ffffff">
@@ -38,7 +38,7 @@
         <article class="case wrap">
             <header class="case-top">
                 <h1 data-b data-d="trace" style="--fw:15.20vw;--fx:232px;--fm:23.00vw">Drift</h1>
-                <p class="case-lead" data-b data-d="write">Navigation you feel on the wrist, on a route you describe in your own words.</p>
+                <p class="case-lead" data-b data-d="write">Screen-free navigation for runners, pairing haptic wearables with natural-language routing.</p>
                 <dl class="spec " data-b data-d="write"><div><dt>Role</dt><dd>Interaction and app design, user research, 3D visualization</dd></div><div><dt>Team</dt><dd>3 people: strategy, design, software. Harvard MDE studio</dd></div><div><dt>Time</dt><dd>6 weeks</dd></div><div><dt>Made with</dt><dd>Figma, Arduino, 3D printing, After Effects</dd></div></dl>
             </header>
             <div class="grid">
@@ -47,21 +47,21 @@
             </div>
             <section class="sec bigs words">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">Every map asks a runner to look down.</h2><div class="big-t"><p data-b data-d="write">A glance at a phone takes attention off the road and breaks the rhythm of the run.</p><p data-b data-d="write">A turn has only two possible answers: left, or right. It does not need a screen, and it does not need a word.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">Navigation still depends on the screen.</h2><div class="big-t"><p data-b data-d="write">Checking a phone pulls attention off the road and breaks running rhythm.</p><p data-b data-d="write">A turn requires only two signals, left or right, which makes haptics a substantially simpler interface.</p></div></div>
                 
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">We asked the body where it listens.</h2><div class="big-t"><p data-b data-d="write">We tested vibration on five places on the body while jogging.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">Haptic sensitivity, mapped across the body.</h2><div class="big-t"><p data-b data-d="write">Tested vibration on five body locations while jogging to determine placement.</p></div></div>
                 <div class="grid"><figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.3333"><img src="img/drift-where.jpg" alt="Heat map of vibration sensitivity on a running body" loading="lazy"></div><span class="note l" style="left:26.9%;top:26.6%;--l:6cqw"><i class="rule" data-d="rule"></i><b data-d="write">Forearm</b></span><span class="note l" style="left:39.2%;top:44.1%;--l:18.3cqw"><i class="rule" data-d="rule"></i><b data-d="write">Waist</b></span><span class="note l" style="left:30.2%;top:79.3%;--l:9.3cqw"><i class="rule" data-d="rule"></i><b data-d="write">Ankle</b></span><span class="note r" style="left:58.5%;top:26.6%;--l:14.5cqw"><i class="rule" data-d="rule"></i><b data-d="write">Upper arm</b></span><span class="note r" style="left:65.5%;top:42.9%;--l:7.5cqw"><i class="rule" data-d="rule"></i><b data-d="write">Wrist</b></span></div>
-                    <figcaption data-d="write">Vibration sensitivity while jogging. Orange is highest, violet is lowest.</figcaption></figure><div class="c4 col"><ul class="rules one"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Felt most</h3><p data-d="write">The wrist and the forearm.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Felt least</h3><p data-d="write">The ankle.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">So we chose</h3><p data-d="write">A pair of wristbands. The side that vibrates is the side to turn to.</p></li></ul></div></div>
+                    <figcaption data-d="write">Vibration sensitivity while jogging. Orange is highest, violet is lowest.</figcaption></figure><div class="c4 col"><ul class="rules one"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Highest sensitivity</h3><p data-d="write">The wrist and the forearm.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Lowest sensitivity</h3><p data-d="write">The ankle.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Design decision</h3><p data-d="write">A pair of wristbands, with the vibrating side indicating the turn.</p></li></ul></div></div>
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">One signal says soon. The next says now.</h2><div class="big-t"><p data-b data-d="write">A single buzz at the corner comes too late, so every turn has two. Left band for left, right band for right.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">A two-stage signal for every turn.</h2><div class="big-t"><p data-b data-d="write">A single vibration at the corner arrives too late. Each turn uses two: an early notice and a final cue, on the left or right band.</p></div></div>
                 <div class="sec-w"><div class="viz turn" data-b><div class="map" data-d="paint"><svg viewBox="0 0 860 480" role="img" aria-label="A runner follows a route through a street grid, first turning left, then right"><g class="road"><path d="M-20 400H880M-20 170H880M150 -20V500M430 -20V500M710 -20V500"/></g><path class="rt" d="M40 400H414Q430 400 430 384V186Q430 170 446 170H820"/><path class="gone" d="M40 400H414Q430 400 430 384V186Q430 170 446 170H820"/><circle class="hl" r="24"/><circle class="me" r="11"/></svg></div>
  <div class="wr" data-d="paint"><div class="pod l"><i></i><b></b><span>Left wrist</span></div><div class="pod r"><i></i><b></b><span>Right wrist</span></div></div>
- <div class="strip" data-d="paint"><div class="rw"><span>Left</span><div><i style="left:19.5%;width:1.8%"></i><i style="left:22.7%;width:1.8%"></i><i style="left:25.9%;width:1.8%"></i><i style="left:36.2%;width:6.2%"></i></div></div><div class="rw"><span>Right</span><div><i style="left:46.2%;width:1.8%"></i><i style="left:49.4%;width:1.8%"></i><i style="left:52.6%;width:1.8%"></i><i style="left:58.6%;width:6.2%"></i></div></div><em></em><p style="--p:.195">Soon, left</p><p class="nw" style="--p:.362">Now, left</p><p style="--p:.462">Soon, right</p><p class="nw" style="--p:.586">Now, right</p></div></div><p class="src" data-b data-d="write">Three short pulses give notice. One long vibration says go.</p><div class="grid quad"><figure class="fig c3" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.507"><img src="img/drift-cue-1.jpg" alt="Three short pulses on the left: a left turn is coming" loading="lazy"></div></div>
+ <div class="strip" data-d="paint"><div class="rw"><span>Left</span><div><i style="left:19.5%;width:1.8%"></i><i style="left:22.7%;width:1.8%"></i><i style="left:25.9%;width:1.8%"></i><i style="left:36.2%;width:6.2%"></i></div></div><div class="rw"><span>Right</span><div><i style="left:46.2%;width:1.8%"></i><i style="left:49.4%;width:1.8%"></i><i style="left:52.6%;width:1.8%"></i><i style="left:58.6%;width:6.2%"></i></div></div><em></em><p style="--p:.195">Soon, left</p><p class="nw" style="--p:.362">Now, left</p><p style="--p:.462">Soon, right</p><p class="nw" style="--p:.586">Now, right</p></div></div><p class="src" data-b data-d="write">Three short pulses give advance notice. One long vibration confirms the turn.</p><div class="grid quad"><figure class="fig c3" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.507"><img src="img/drift-cue-1.jpg" alt="Three short pulses on the left: a left turn is coming" loading="lazy"></div></div>
                     <figcaption data-d="write">Three short pulses on the left: a left turn is coming</figcaption></figure><figure class="fig c3" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.507"><img src="img/drift-cue-2.jpg" alt="Three short pulses on the right: a right turn is coming" loading="lazy"></div></div>
                     <figcaption data-d="write">Three short pulses on the right: a right turn is coming</figcaption></figure><figure class="fig c3" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.507"><img src="img/drift-cue-3.jpg" alt="One long vibration on the left: turn left now" loading="lazy"></div></div>
                     <figcaption data-d="write">One long vibration on the left: turn left now</figcaption></figure><figure class="fig c3" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.507"><img src="img/drift-cue-4.jpg" alt="One long vibration on the right: turn right now" loading="lazy"></div></div>
@@ -69,24 +69,24 @@
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">The route starts as a sentence.</h2><div class="big-t"><p data-b data-d="write">Drift does not ask how far. It asks what you want to pass on the way: a café, the water, a street full of restaurants.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">Routing through natural language.</h2><div class="big-t"><p data-b data-d="write">Runners describe what they want to pass along the way: a café, the water, or a street full of restaurants. Drift converts the request into a route.</p></div></div>
                 <div class="grid"><figure class="fig c12" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.7778"><video src="video/drift-route-loop.mp4" poster="img/drift-route.jpg" aria-label="Concept film: a street in black and white where the places a runner asked for appear in color" muted loop playsinline preload="none"></video><button class="pause" type="button">Pause</button></div></div>
                     <figcaption data-d="write">Concept film. The places a runner asked for appear in color.</figcaption></figure></div>
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">The best route changes with the season.</h2><div class="big-t"><p data-b data-d="write">Drift scores a street by what makes it good to run: shade, light, landmarks, pavement, water, and slope. The weights change with the season.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">Route scoring that adapts to the season.</h2><div class="big-t"><p data-b data-d="write">Scores each street on shade, light, landmarks, pavement, water, and slope, with weights that shift by season.</p></div></div>
                 <div class="grid"><figure class="fig c4 edge paper" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:0.656"><img src="img/drift-layers.jpg" alt="Map data of Greater Boston separated into stacked layers" loading="lazy"></div></div>
-                    <figcaption data-d="write">Map data, one layer for each kind of place</figcaption></figure><div class="c8 col"><ul class="rules one"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Summer</h3><p data-d="write">Strong shade, water nearby, little direct sun.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Fall</h3><p data-d="write">Steady distance, and safe visibility as it gets dark early.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Winter</h3><p data-d="write">Cleared ground, good grip, and strong lighting.</p></li></ul><div class="gap"><p data-b data-d="write">I designed how a runner states a preference, how the route comes back, and the screens in between. The software engineer on our team built the routing engine on open map data.</p></div></div></div>
+                    <figcaption data-d="write">Map data, one layer for each kind of place</figcaption></figure><div class="c8 col"><ul class="rules one"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Summer</h3><p data-d="write">Strong shade, water nearby, little direct sun.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Fall</h3><p data-d="write">Steady distance, and safe visibility as it gets dark early.</p></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">Winter</h3><p data-d="write">Cleared ground, good grip, and strong lighting.</p></li></ul><div class="gap"><p data-b data-d="write">Designed the preference input, the route output, and the screens in between. The team’s software engineer built the routing engine on open map data.</p></div></div></div>
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">Five screens, then the phone goes away.</h2><div class="big-t"><p data-b data-d="write">The app is used once per run. Pick what matters today, pair the pods, describe the run, and put the phone away.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">A five-screen app, used once per run.</h2><div class="big-t"><p data-b data-d="write">Set preferences, pair the pods, describe the run, and put the phone away.</p></div></div>
                 <div class="grid"><figure class="fig c12 wide" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:2.37"><img src="img/drift-app.jpg" alt="Five screens of the Drift app, from sign-in to navigation" loading="lazy"></div></div></figure></div>
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">The shape came from the hand.</h2><div class="big-t"><p data-b data-d="write">We drew it on the hand and pressed clay to feel the size. A small pebble with a curved back was the one to keep.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">A form refined by hand.</h2><div class="big-t"><p data-b data-d="write">Refined the form through hand sketches and clay models, arriving at a small pebble with a curved back.</p></div></div>
                 <div class="grid"><figure class="fig c6 edge" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.448"><img src="img/drift-ideas.jpg" alt="Sketches of five ways to wear a vibrating device, next to clay models" loading="lazy"></div></div>
                     <figcaption data-d="write">Five places and shapes, with clay models</figcaption></figure><figure class="fig c6 edge" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.448"><img src="img/drift-curve.jpg" alt="Pencil drawings of the pod from the front, the side, and the back" loading="lazy"></div></div>
                     <figcaption data-d="write">The shape we kept</figcaption></figure><figure class="fig c12 edge" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:2.026"><img src="img/drift-station.jpg" alt="Sketches of three charging stations and the band" loading="lazy"></div></div>
@@ -94,7 +94,7 @@
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">Eight pods to find one.</h2><div class="big-t"><p data-b data-d="write">We printed one shape after another, and tried a strap and a cord before the band. The final one is stretch towel fabric that fits all wrists and holds the pod in a zipped pocket.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">Eight iterations to the final pod.</h2><div class="big-t"><p data-b data-d="write">Iterated through successive 3D-printed pods, then tested a strap and a cord before finalizing a stretch towel band that fits all wrists and holds the pod in a zipped pocket.</p></div></div>
                 <div class="grid">
                     <figure class="fig c8" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:1.3333"><img src="img/drift-pods.jpg" alt="Eight printed versions of the Drift pod" loading="lazy"></div></div>
                     <figcaption data-d="write">Printed pod studies</figcaption></figure>
@@ -112,7 +112,7 @@
             </section>
             <section class="sec bigs">
                 <i class="rule ink" data-b data-d="rule"></i>
-                <div class="big-h"><h2 data-b data-d="write">The street found what the desk missed.</h2><div class="big-t"><p data-b data-d="write">We took the pod outside with a live route. Three situations came back to the desk as design problems.</p></div></div>
+                <div class="big-h"><h2 data-b data-d="write">Field testing on real streets.</h2><div class="big-t"><p data-b data-d="write">Tested the pod outdoors on a live route and identified three situations to resolve.</p></div></div>
                 <div class="grid"><figure class="fig c4" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:0.82"><img src="img/drift-field-1.jpg" alt="Testing the pod and a phone at a crosswalk in Cambridge" style="object-position:50% 62%" loading="lazy"></div></div>
                     <figcaption data-d="write">At a crosswalk</figcaption></figure><figure class="fig c4" data-b><div class="pic"><div class="im" data-d="paint" style="--ar:0.82"><img src="img/drift-field-2.jpg" alt="The working electronics in one hand and the live route in the other" style="object-position:50% 45%" loading="lazy"></div></div>
                     <figcaption data-d="write">Working electronics with a live route</figcaption></figure><div class="c4 tall"><ul class="rules one"><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">A turn at a crosswalk</h3></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">A curve with no clear corner</h3></li><li data-b><i class="rule" data-d="rule"></i><h3 data-d="write">A vibration too weak to notice</h3></li></ul></div></div>
